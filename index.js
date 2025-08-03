@@ -4,20 +4,25 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const fetch = require('node-fetch');
-require('dotenv').config(); // This line loads the .env file
 
 const app = express();
 const PORT = process.env.PORT || 5001;
-const NINJA_API_KEY = 'x/SqDwxT4PqIY7tugPgmlg==pzZRoBJEgNk6ZQe6';
+const NINJA_API_KEY = process.env.NINJA_API_KEY; // Using environment variables from Render
+const MONGO_URI = process.env.MONGO_URI;
 
-app.use(cors());
+// --- UPDATED: Specific CORS Configuration ---
+const corsOptions = {
+  origin: 'https://bharaths27.github.io', // Allow requests from your frontend
+  optionsSuccessStatus: 200
+};
+app.use(cors(corsOptions));
+
+
 app.use(express.json());
 
-// The connection string is now read securely from the environment
-mongoose.connect(process.env.MONGO_URI)
+mongoose.connect(MONGO_URI)
   .then(() => console.log('MongoDB connected'))
   .catch((err) => console.error('MongoDB connection error:', err));
-
 
 // ... (The rest of your API routes remain the same)
 app.get('/api/car-info/:make/:model', async (req, res) => {
